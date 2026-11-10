@@ -48,7 +48,7 @@ South Africans lose billions of rand a year to scams: fake job offers, fake cour
 
 ## What Ubufakazi does
 
-*Ubufakazi* is isiZulu for "evidence" or "testimony".
+*Ubufakazi* is isiZulu for "evidence" or "testimony".Ubufakazi is a digital forensics platform developed to assist scam victims in South Africa, with a particular focus on addressing digital banking fraud.
 
 1. **Lock the evidence.** Every chat, screenshot and payment slip gets a SHA-256 fingerprint the moment it's reported. If one pixel changes later, the fingerprint won't match.
 2. **Pull out the scammer's details.** South African bank accounts, phone numbers (+27 / 0XX), links, emails and rand amounts are found automatically, along with a timeline of the scam: offer, payment request, pressure, payment, silence.
