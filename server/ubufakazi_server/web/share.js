@@ -42,37 +42,37 @@ const UBFShare = (() => {
     const c = canvas.getContext("2d"), W = 1080, H = 1350;
     canvas.width = W; canvas.height = H;
     // background
-    let g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#04101F"); g.addColorStop(1, "#020610");
+    let g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#17130F"); g.addColorStop(1, "#110E0C");
     c.fillStyle = g; c.fillRect(0, 0, W, H);
-    g = c.createRadialGradient(W * 0.85, 120, 20, W * 0.85, 120, 700); g.addColorStop(0, "rgba(255,93,108,0.28)"); g.addColorStop(1, "rgba(255,93,108,0)");
+    g = c.createRadialGradient(W * 0.85, 120, 20, W * 0.85, 120, 700); g.addColorStop(0, "rgba(232, 65, 63,0.28)"); g.addColorStop(1, "rgba(232, 65, 63,0)");
     c.fillStyle = g; c.fillRect(0, 0, W, H);
-    g = c.createRadialGradient(80, H - 80, 20, 80, H - 80, 700); g.addColorStop(0, "rgba(46,230,214,0.18)"); g.addColorStop(1, "rgba(46,230,214,0)");
+    g = c.createRadialGradient(80, H - 80, 20, 80, H - 80, 700); g.addColorStop(0, "rgba(255, 107, 44,0.18)"); g.addColorStop(1, "rgba(255, 107, 44,0)");
     c.fillStyle = g; c.fillRect(0, 0, W, H);
-    c.strokeStyle = "rgba(120,190,255,0.06)"; c.lineWidth = 1;
+    c.strokeStyle = "rgba(255, 232, 204,0.06)"; c.lineWidth = 1;
     for (let x = 0; x < W; x += 54) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
     for (let y = 0; y < H; y += 54) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
     // header
-    c.strokeStyle = "#2EE6D6"; c.lineWidth = 4; c.lineJoin = "round"; c.lineCap = "round";
+    c.strokeStyle = "#FF6B2C"; c.lineWidth = 4; c.lineJoin = "round"; c.lineCap = "round";
     c.beginPath(); c.moveTo(90, 76); c.lineTo(122, 89); c.lineTo(122, 116); c.quadraticCurveTo(120, 140, 90, 152); c.quadraticCurveTo(60, 140, 58, 116); c.lineTo(58, 89); c.closePath(); c.stroke();
-    c.fillStyle = "#EEF5FF"; c.font = "700 38px 'Space Grotesk', sans-serif"; c.fillText("UBUFAKAZI", 146, 112);
-    c.fillStyle = "#8FA6C4"; c.font = "500 24px Inter, sans-serif"; c.fillText("Community scam warning", 146, 146);
+    c.fillStyle = "#FBF4EA"; c.font = "700 38px 'Space Grotesk', sans-serif"; c.fillText("UBUFAKAZI", 146, 112);
+    c.fillStyle = "#B5A795"; c.font = "500 24px Inter, sans-serif"; c.fillText("Community scam warning", 146, 146);
     // badge
-    c.fillStyle = "rgba(255,93,108,0.16)"; roundRect(c, 60, 210, 360, 64, 32); c.fill();
-    c.strokeStyle = "rgba(255,93,108,0.75)"; c.lineWidth = 2; roundRect(c, 60, 210, 360, 64, 32); c.stroke();
-    c.fillStyle = "#FF8B96"; c.font = "700 30px 'Space Grotesk', sans-serif"; c.fillText("⚠  SCAM ALERT", 92, 252);
+    c.fillStyle = "rgba(232, 65, 63,0.16)"; roundRect(c, 60, 210, 360, 64, 32); c.fill();
+    c.strokeStyle = "rgba(232, 65, 63,0.75)"; c.lineWidth = 2; roundRect(c, 60, 210, 360, 64, 32); c.stroke();
+    c.fillStyle = "#FF7B6E"; c.font = "700 30px 'Space Grotesk', sans-serif"; c.fillText("⚠  SCAM ALERT", 92, 252);
     // title
     c.fillStyle = "#FFFFFF"; c.font = "700 76px 'Space Grotesk', sans-serif";
     let y = 380;
     for (const line of wrap(c, d.title, W - 120).slice(0, 2)) { c.fillText(line, 60, y); y += 84; }
-    c.fillStyle = "#8FA6C4"; c.font = "500 30px Inter, sans-serif";
+    c.fillStyle = "#B5A795"; c.font = "500 30px Inter, sans-serif";
     c.fillText(d.where ? `Reported in ${d.where}` : "Reported by the community", 60, y + 4); y += 70;
     // flags
-    c.fillStyle = "#2EE6D6"; c.font = "600 26px Inter, sans-serif"; c.fillText("RED FLAGS", 60, y); y += 44;
+    c.fillStyle = "#FF6B2C"; c.font = "600 26px Inter, sans-serif"; c.fillText("RED FLAGS", 60, y); y += 44;
     c.font = "500 33px Inter, sans-serif";
     for (const f of d.flags.slice(0, 5)) {
       const lines = wrap(c, f, W - 190);
-      c.fillStyle = "#FF5D6C"; c.beginPath(); c.arc(78, y - 11, 9, 0, Math.PI * 2); c.fill();
-      c.fillStyle = "#E3ECFA";
+      c.fillStyle = "#E8413F"; c.beginPath(); c.arc(78, y - 11, 9, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "#FBF4EA";
       for (const l of lines.slice(0, 2)) { c.fillText(l, 108, y); y += 44; }
       y += 12;
       if (y > 1010) break;
@@ -83,20 +83,20 @@ const UBFShare = (() => {
     for (const p of d.phones || []) extras.push(["Number used (partly hidden):", p]);
     for (const [k, v] of extras.slice(0, 2)) {
       if (y > 1040) break;
-      c.fillStyle = "#8FA6C4"; c.font = "500 26px Inter, sans-serif"; c.fillText(k, 60, y + 6);
-      c.fillStyle = "#FBBF24"; c.font = "500 30px 'JetBrains Mono', monospace"; c.fillText(v, 60, y + 46); y += 92;
+      c.fillStyle = "#B5A795"; c.font = "500 26px Inter, sans-serif"; c.fillText(k, 60, y + 6);
+      c.fillStyle = "#F5B700"; c.font = "500 30px 'JetBrains Mono', monospace"; c.fillText(v, 60, y + 46); y += 92;
     }
     // rule box
     const ry = Math.max(y + 10, 1060);
-    c.fillStyle = "rgba(46,230,214,0.10)"; roundRect(c, 60, ry, W - 120, 120, 22); c.fill();
-    c.strokeStyle = "rgba(46,230,214,0.5)"; c.lineWidth = 2; roundRect(c, 60, ry, W - 120, 120, 22); c.stroke();
+    c.fillStyle = "rgba(255, 107, 44,0.10)"; roundRect(c, 60, ry, W - 120, 120, 22); c.fill();
+    c.strokeStyle = "rgba(255, 107, 44,0.5)"; c.lineWidth = 2; roundRect(c, 60, ry, W - 120, 120, 22); c.stroke();
     c.fillStyle = "#FFFFFF"; c.font = "600 31px Inter, sans-serif";
     const ruleLines = wrap(c, d.rule, W - 180).slice(0, 2);
     let ly = ruleLines.length === 1 ? ry + 71 : ry + 52; for (const l of ruleLines) { c.fillText(l, 90, ly); ly += 40; }
     // footer
-    c.fillStyle = "#8FA6C4"; c.font = "500 24px Inter, sans-serif";
+    c.fillStyle = "#B5A795"; c.font = "500 24px Inter, sans-serif";
     c.fillText("In danger? Call 10111  ·  Report scams at " + SITE.replace(/^https?:\/\//, ""), 60, H - 62);
-    c.fillStyle = "#5E7594"; c.font = "500 20px Inter, sans-serif";
+    c.fillStyle = "#7D7062"; c.font = "500 20px Inter, sans-serif";
     c.fillText(d.example ? "EXAMPLE  ·  no personal details included" : "Shared via Ubufakazi  ·  no personal details included", 60, H - 28);
   }
 
