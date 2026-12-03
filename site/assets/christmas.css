@@ -1,0 +1,60 @@
+/* Festive season decorations: string lights, falling snow and a lit tree.
+   Built by christmas.js; everything here is decorative, sits above the page and never takes clicks
+   (except the tree, which is the on/off switch). Bulb colours come from the beadwork palette. */
+
+.xmas-snow { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 70; }
+
+/* ---------- string lights along the top edge ---------- */
+.xmas-lights { position: fixed; top: 0; left: 0; right: 0; height: 34px; pointer-events: none; z-index: 71; overflow: hidden; }
+.xmas-lights svg.xmas-wire { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xmas-lights svg.xmas-wire path { fill: none; stroke: #2a3a2a; stroke-width: 2; }
+.xmas-bulb { position: absolute; width: 10px; height: 16px; margin-left: -5px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--c); box-shadow: 0 0 10px 3px var(--c), 0 0 22px 6px color-mix(in srgb, var(--c) 45%, transparent);
+  animation: xmas-twinkle 1.6s ease-in-out infinite alternate; transform-origin: 50% 0; }
+.xmas-bulb::before { content: ""; position: absolute; top: -5px; left: 2px; width: 6px; height: 6px; border-radius: 1px; background: #3b3b36; }
+.xmas-bulb:nth-child(5n+1) { --c: #FF6B2C; }
+.xmas-bulb:nth-child(5n+2) { --c: #F5B700; }
+.xmas-bulb:nth-child(5n+3) { --c: #2BC47A; }
+.xmas-bulb:nth-child(5n+4) { --c: #E8413F; }
+.xmas-bulb:nth-child(5n+5) { --c: #7FA8FF; }
+
+@keyframes xmas-twinkle {
+  0%   { opacity: 1;   filter: brightness(1.15); }
+  60%  { opacity: .9;  filter: brightness(1); }
+  100% { opacity: .25; filter: brightness(.6); box-shadow: 0 0 2px 0 var(--c); }
+}
+
+/* ---------- lit tree in the bottom-left corner (click to switch decorations on/off) ---------- */
+.xmas-tree { position: fixed; left: 14px; bottom: 10px; z-index: 72; width: 92px; height: 120px; padding: 0; border: 0; background: none;
+  cursor: pointer; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .55)); transition: transform .25s var(--ease, ease); }
+.xmas-tree:hover { transform: translateY(-3px) scale(1.04); }
+.xmas-tree:focus-visible { outline: 2px solid var(--accent-2, #F5B700); outline-offset: 4px; border-radius: 6px; }
+.xmas-tree svg { width: 100%; height: 100%; overflow: visible; }
+.xmas-tree .orn { animation: xmas-twinkle 1.3s ease-in-out infinite alternate; }
+.xmas-tree .orn:nth-of-type(3n+1) { animation-duration: 1.1s; }
+.xmas-tree .orn:nth-of-type(3n+2) { animation-duration: 1.7s; }
+.xmas-tree .star { transform-origin: 46px 12px; animation: xmas-star 2.4s ease-in-out infinite; }
+@keyframes xmas-star {
+  0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 4px #F5B700); }
+  50%      { transform: scale(1.18) rotate(8deg); filter: drop-shadow(0 0 12px #FFD54A); }
+}
+
+/* Switched off: only a dimmed tree remains so it can be switched back on */
+.xmas-off .xmas-snow, .xmas-off .xmas-lights { display: none; }
+.xmas-off .xmas-tree { opacity: .45; }
+.xmas-off .xmas-tree .orn, .xmas-off .xmas-tree .star { animation: none; opacity: .4; filter: none; }
+
+/* Leave room so the top bar's content isn't hidden behind the bulbs */
+html.xmas-on .topbar { padding-top: 34px; }
+
+@media (max-width: 640px) {
+  .xmas-tree { width: 64px; height: 84px; left: 8px; bottom: 8px; }
+  .xmas-lights { height: 30px; }
+  html.xmas-on .topbar { padding-top: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb, .xmas-tree .orn, .xmas-tree .star { animation: none; }
+}
+
+@media print { .xmas-snow, .xmas-lights, .xmas-tree { display: none !important; } }
