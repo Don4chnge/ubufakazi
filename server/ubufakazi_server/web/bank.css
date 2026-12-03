@@ -1,13 +1,15 @@
 /* Ubuntu Trust Bank (fictional): a deliberately different, invented look so it can never be mistaken for a real bank. */
 .bankui { --accent: #F5C66B; --accent-ink: #2A1E05; --accent-dim: rgba(245, 198, 107, 0.12); --line-3: rgba(245, 198, 107, .45); }
-.bankui .btn-primary { background: linear-gradient(135deg, #FCD98A, #F0B44C); box-shadow: 0 8px 30px rgba(245, 198, 107, .25); }
-.bankui .brand svg { stroke: #F5C66B; filter: drop-shadow(0 0 6px rgba(245, 198, 107, .45)); }
-.bankui .bar .fill { background: linear-gradient(90deg, #F5C66B, #F0B44C); border-radius: 99px; }
-.bankui .bar .track { border-radius: 99px; }
+.bankui .btn-primary { background: #F5C66B; border-color: #F5C66B; box-shadow: 4px 4px 0 #8A5A12; }
+.bankui .btn-primary:hover { box-shadow: 6px 6px 0 #8A5A12; }
+.bankui .btn-small.btn-primary { box-shadow: 3px 3px 0 #8A5A12; }
+.bankui .brand svg { stroke: #2A1E05; background: #F5C66B; box-shadow: 3px 3px 0 #8A5A12; }
+.bankui .rail button[aria-current="page"], .bankui .subtabs button[aria-selected="true"] { background: #F5C66B; color: #2A1E05; }
+.bankui .bar .fill { background: #F5C66B; }
 .bankui .panel::before { border-color: var(--accent); }
 .bank-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 .alert-row.sel { background: var(--panel-3); box-shadow: inset 3px 0 0 var(--accent); }
-.prio { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 4px 7px; border-radius: 99px; border: 1px solid; }
+.prio { font: 600 12px/1 var(--label); letter-spacing: .1em; text-transform: uppercase; padding: 5px 8px; border-radius: 3px; border: 1px solid; }
 .prio-high { color: var(--alert); border-color: rgba(255,143,114,.5); background: var(--alert-dim); }
 .prio-medium { color: var(--warn); border-color: rgba(245,198,107,.5); background: var(--warn-dim); }
 .prio-low { color: var(--muted); border-color: var(--line-2); }
@@ -19,7 +21,7 @@
 .bar .amt { font-family: var(--mono); text-align: right; }
 .sim-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 @media (max-width: 900px) { .bank-grid { grid-template-columns: minmax(0, 1fr); } }
-#detail { position: sticky; top: 72px; }
+#detail { position: sticky; top: 82px; }
 #detail h3 { margin-top: 18px; }
 #detail .hint { margin-top: 8px; }
 .bar .mono { white-space: nowrap; font-size: 12.5px; }
