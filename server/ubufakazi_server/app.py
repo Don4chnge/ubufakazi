@@ -92,6 +92,10 @@ async def security_headers(request: Request, call_next):
     p = request.url.path
     if p.startswith("/api/") or p in ("/police", "/bank-demo", "/track"):
         h["Cache-Control"] = "no-store"
+    else:
+        # Pages, styles and scripts: browsers (and any cache in front of the host) must check for a newer
+        # copy on every load, so a change of theme shows up at once. Unchanged files still come back as 304.
+        h.setdefault("Cache-Control", "no-cache")
     return resp
 
 

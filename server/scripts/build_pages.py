@@ -52,8 +52,8 @@ FOOTER = f'''<footer class="site-foot">
 
 
 def page(path: str, title: str, desc: str, body: str, scripts: list[str], quick_exit=False, extra_css: list[str] = ()) -> str:
-    css = "".join(f'\n<link rel="stylesheet" href="/app/{c}">' for c in ["console.css", *extra_css])
-    js = "".join(f'\n<script src="/app/{s}"></script>' for s in ["common.js", *scripts])
+    css = "".join(f'\n<link rel="stylesheet" href="/app/{c}?v=20261204">' for c in ["console.css", *extra_css])
+    js = "".join(f'\n<script src="/app/{s}?v=20261204"></script>' for s in ["common.js", *scripts])
     return f'''<!doctype html>
 <html lang="en">
 <head>
