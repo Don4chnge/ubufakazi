@@ -143,9 +143,9 @@ const UBFGraph = (() => {
     function legend() {
       const dot = (c) => { const i = el("i"); i.style.background = c; return i; };
       return el("div", { class: "graph-legend" },
-        el("span", null, dot("#FF6B2C"), "your station's report"), el("span", null, dot("#5A4C3E"), "restricted report"),
-        el("span", null, dot("#E8413F"), "bank account"), el("span", null, dot("#F5B700"), "phone"),
-        el("span", null, dot("#7FA8FF"), "website / other"), el("span", null, "- - - similar message template"));
+        el("span", null, dot("#2EE6D6"), "your station's report"), el("span", null, dot("#3A4756"), "restricted report"),
+        el("span", null, dot("#FF5D6C"), "bank account"), el("span", null, dot("#FBBF24"), "phone"),
+        el("span", null, dot("#A78BFA"), "website / other"), el("span", null, "- - - similar message template"));
     }
 
     return {
@@ -164,8 +164,8 @@ const UBFGraph = (() => {
       return b;
     };
     return el("div", { class: "graph-filters", role: "group", "aria-label": "Show or hide signal types" },
-      chip("account", "Bank accounts", "#E8413F"), chip("phone", "Phone numbers", "#F5B700"), chip("web", "Websites & other", "#7FA8FF"),
-      chip("script", "Message templates", "#7FA8FF"), chip("restricted", "Restricted reports", "#5A4C3E"));
+      chip("account", "Bank accounts", "#FF5D6C"), chip("phone", "Phone numbers", "#FBBF24"), chip("web", "Websites & other", "#A78BFA"),
+      chip("script", "Message templates", "#A78BFA"), chip("restricted", "Restricted reports", "#3A4756"));
   }
 
   return { render, filterBar, KIND };

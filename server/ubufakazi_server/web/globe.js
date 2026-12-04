@@ -50,15 +50,15 @@ const UBFGlobe = (() => {
 
       // atmosphere
       let g = ctx.createRadialGradient(cx, cy, R * 0.7, cx, cy, R * 1.45);
-      g.addColorStop(0, "rgba(255, 107, 44,0.16)"); g.addColorStop(0.45, "rgba(245, 183, 0,0.07)"); g.addColorStop(1, "rgba(16, 13, 11,0)");
+      g.addColorStop(0, "rgba(46,230,214,0.16)"); g.addColorStop(0.45, "rgba(56,189,248,0.07)"); g.addColorStop(1, "rgba(3,8,18,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.45, 0, Math.PI * 2); ctx.fill();
       // sphere body
       g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
-      g.addColorStop(0, "#2C241D"); g.addColorStop(0.7, "#211B16"); g.addColorStop(1, "#110E0C");
+      g.addColorStop(0, "#0E2747"); g.addColorStop(0.7, "#071630"); g.addColorStop(1, "#040C1C");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
 
       // graticule
-      ctx.lineWidth = 0.6; ctx.strokeStyle = "rgba(255, 232, 204,0.10)";
+      ctx.lineWidth = 0.6; ctx.strokeStyle = "rgba(120,190,255,0.10)";
       for (let la = -60; la <= 60; la += 30) { ctx.beginPath(); let first = true;
         for (let lo = -180; lo <= 180; lo += 4) { const p = project(la * RAD, lo * RAD, rLon, rLat); if (p[2] < 0) { first = true; continue; } if (first) { ctx.moveTo(p[0], p[1]); first = false; } else ctx.lineTo(p[0], p[1]); }
         ctx.stroke(); }
@@ -78,7 +78,7 @@ const UBFGlobe = (() => {
 
       // rim light
       g = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-      g.addColorStop(0, "rgba(255, 107, 44,0.55)"); g.addColorStop(0.5, "rgba(245, 183, 0,0.12)"); g.addColorStop(1, "rgba(255, 107, 44,0.35)");
+      g.addColorStop(0, "rgba(46,230,214,0.55)"); g.addColorStop(0.5, "rgba(56,189,248,0.12)"); g.addColorStop(1, "rgba(46,230,214,0.35)");
       ctx.strokeStyle = g; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
 
       // arcs + travelling pulses
@@ -94,8 +94,8 @@ const UBFGlobe = (() => {
         if (pathPts[steps >> 1][2] < 0) continue;
         ctx.beginPath();
         pathPts.forEach((p, k) => k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
-        ctx.strokeStyle = i < 4 ? "rgba(232, 65, 63,0.75)" : "rgba(255, 107, 44,0.55)";
-        ctx.lineWidth = i < 4 ? 1.6 : 1.1; ctx.shadowColor = i < 4 ? "rgba(232, 65, 63,0.9)" : "rgba(255, 107, 44,0.9)"; ctx.shadowBlur = 8;
+        ctx.strokeStyle = i < 4 ? "rgba(255,93,108,0.75)" : "rgba(46,230,214,0.55)";
+        ctx.lineWidth = i < 4 ? 1.6 : 1.1; ctx.shadowColor = i < 4 ? "rgba(255,93,108,0.9)" : "rgba(46,230,214,0.9)"; ctx.shadowBlur = 8;
         ctx.stroke(); ctx.shadowBlur = 0;
         if (!reduce) {
           const f = ((t * 0.32 + i * 0.37) % 1), p = pathPts[Math.round(f * steps)];
@@ -108,17 +108,17 @@ const UBFGlobe = (() => {
         if (p[2] < 0.05) continue;
         const hub = name === "mthatha";
         const pulse = reduce ? 0 : (Math.sin(t * 2.2 + la) + 1) / 2;
-        ctx.fillStyle = hub ? "rgba(232, 65, 63,0.25)" : "rgba(255, 107, 44,0.22)";
+        ctx.fillStyle = hub ? "rgba(255,93,108,0.25)" : "rgba(46,230,214,0.22)";
         ctx.beginPath(); ctx.arc(p[0], p[1], (hub ? 11 : 6.5) + pulse * 5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = hub ? "#E8413F" : "#FF6B2C"; ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 12;
+        ctx.fillStyle = hub ? "#FF5D6C" : "#2EE6D6"; ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 12;
         ctx.beginPath(); ctx.arc(p[0], p[1], hub ? 4 : 2.8, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
       }
 
       // orbit ring (decorative)
       ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.32);
-      ctx.strokeStyle = "rgba(255, 107, 44,0.22)"; ctx.lineWidth = 1; ctx.setLineDash([2, 6]);
+      ctx.strokeStyle = "rgba(46,230,214,0.22)"; ctx.lineWidth = 1; ctx.setLineDash([2, 6]);
       ctx.beginPath(); ctx.ellipse(0, 0, R * 1.32, R * 0.42, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-      if (!reduce) { const ang = t * 0.5; ctx.fillStyle = "#FF6B2C"; ctx.shadowColor = "#FF6B2C"; ctx.shadowBlur = 14;
+      if (!reduce) { const ang = t * 0.5; ctx.fillStyle = "#2EE6D6"; ctx.shadowColor = "#2EE6D6"; ctx.shadowBlur = 14;
         ctx.beginPath(); ctx.arc(Math.cos(ang) * R * 1.32, Math.sin(ang) * R * 0.42, 3, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0; }
       ctx.restore();
 
